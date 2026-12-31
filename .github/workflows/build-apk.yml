@@ -10,7 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip Project
-        run: unzip -o StrideForge-Kotlin-Android.zip -x ".github/*"
+        run: for f in *.zip; do unzip -o "$f" -x ".github/*"; done
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
